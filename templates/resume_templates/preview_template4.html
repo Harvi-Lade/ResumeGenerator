@@ -1,0 +1,217 @@
+<!--template 4 creative-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Creative Resume</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='fontawesome/css/all.min.css') }}">
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      {% if pdf_mode %}
+        background-color: #fff;
+      {% else %}
+        background-color: #f0f2f5;
+      {% endif %}
+    }
+    .resume {
+      max-width: 1000px;
+      margin: 2rem auto;
+      background: #fff;
+      {% if pdf_mode %}
+        box-shadow: none;
+        border-radius: 0;
+      {% else %}
+        box-shadow: 0 0 20px rgba(0,0,0,0.08);
+        border-radius: 10px;
+      {% endif %}
+      overflow: hidden;
+    }
+    .resume-left {
+      background-color: #0d6efd;
+      color: white;
+      padding: 2rem;
+    }
+    .resume-left h2 {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    .resume-left .contact-info, .skills span {
+      display: block;
+      margin: 0.5rem 0;
+      font-size: 0.95rem;
+    }
+    .skills span {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 0.3rem 0.6rem;
+      border-radius: 5px;
+      display: inline-block;
+    }
+    .resume-right {
+      padding: 2rem;
+    }
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #0d6efd;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid #0d6efd;
+      padding-bottom: 0.25rem;
+    }
+    .job-title {
+      font-weight: 600;
+      color: #212529;
+    }
+    .date-location {
+      font-size: 0.85rem;
+      color: #6c757d;
+    }
+    .social-icons i {
+      margin-right: 8px;
+    }
+    .circle-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #fff;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!--  Resume container starts here-->
+  <div class="resume d-md-flex">
+
+    <!-- Left Panel starts here -->
+    <div class="resume-left col-md-4 text-center text-md-start">
+
+      {% if data.profile_image %}
+        <img src="{{ url_for('static', filename=data.profile_image) }}"
+             alt="Profile Picture"
+             class="circle-img mx-auto d-block">
+      {% endif %}
+
+      <h2>{{ data.name }}</h2>
+      <p>{{ data.job_title }}</p>
+
+      <div class="mt-4">
+        <h5>Contact</h5>
+        <div class="contact-info"><i class="fas fa-envelope"></i> {{ data.email }}</div>
+        <div class="contact-info"><i class="fas fa-phone"></i> {{ data.phone }}</div>
+        <div class="contact-info"><i class="fas fa-map-marker-alt"></i> {{ data.location }}</div>
+      </div>
+
+      {% if data.skills %}
+        <div class="mt-4">
+          <h5>Skills</h5>
+          <div class="skills">
+            {% for skill in data.skills %}
+              <span>{{ skill }}</span>
+            {% endfor %}
+          </div>
+      </div>
+      {% endif %}
+
+      {% if data.social %}
+        <div class="mt-4">
+          <h5>Social</h5>
+          <div class="social-icons">
+            {% if data.social.linkedin %}<a href="#" class="text-white"><i class="fab fa-linkedin"></i>LinkedIn</a><br>{% endif %}
+          </div>
+      </div>
+      {% endif %}
+
+    </div>
+    <!-- Left panel ends here-->
+
+    <!-- Right Panel Starts here -->
+    <div class="resume-right col-md-8">
+
+      <!-- Summary -->
+      {% if data.summary %}
+        <div class="mb-4">
+          <div class="section-title">Profile</div>
+          <p>{{ data.summary }}</p>
+        </div>
+      {% endif %}
+
+      <!-- Experience -->
+      {% if data.experience %}
+        <div class="mb-4">
+          <div class="section-title">Work Experience</div>
+
+            {% for exp in data.experience %}
+              <div class="mb-3">
+                <div class="job-title">{{ exp.title }} – {{ exp.company }}</div>
+                <div class="date-location">{{ exp.years }}</div>
+                <ul>
+                  {% for bullet in exp.desc %}
+                    <li>{{ bullet }}</li>
+                  {% endfor %}
+                </ul>
+              </div>
+            {% endfor %}
+
+        </div>
+      {% endif %}
+
+      <!-- Projects -->
+      {% if data.projects %}
+        <div class="mb-4">
+          <div class="section-title">Projects</div>
+          <ul>
+            {% for project in data.projects %}
+              <li><strong>{{ project.title }}</strong> – {{ project.desc }}</li>
+            {% endfor %}
+          </ul>
+      </div>
+      {% endif %}
+
+      <!-- Education -->
+      {% if data.education %}
+        <div class="mb-4">
+          <div class="section-title">Education</div>
+          {% for edu in data.education %}
+            <p><strong>{{ edu.degree }}</strong> – {{ edu.institution }}, {{ edu.years }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <!-- Certifications -->
+    {% if data.certifications %}
+      <div>
+        <div class="section-title">Certifications</div>
+        <ul>
+          {% for cert in data.certifications %}
+            <li>{{ cert.cert_name }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    </div>
+    <!-- Right Panel ends here-->
+
+  </div>
+  <!--  Resume container ends here-->
+
+  <!-- Download Button {Browser only) -->
+  {% if not pdf_mode %}
+  <div class="text-center mt-4">
+    <form action="/download" method="POST" style="display: inline;">
+      <input type="hidden" name="payload" value='{{ data | tojson }}'>
+      <input type="hidden" name="template" value='{{ template }}'>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="btn btn-outline-primary me-2">Download PDF</button>
+    </form>
+  </div>
+  {% endif %}
+
+  <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+</body>
+</html>

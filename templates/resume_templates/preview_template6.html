@@ -1,0 +1,186 @@
+<!--template 1 modern professional -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Resume - {{ data.name }}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+
+      {% if pdf_mode %}
+        background-color: #ffffff;
+      {% else %}
+        background-color: #f9f9f9;
+      {% endif %};
+      color: #333;
+    }
+
+    .resume {
+      background: #fff;
+      max-width: 850px;
+      margin: auto;
+      padding: 40px 30px;
+      {% if not pdf_mode %}
+        border-radius: 10px;
+        box-shadow: 0 0 12px rgba(0,0,0,0.1);
+      {% endif %}
+    }
+
+    .name {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1a1a1a;
+    }
+    .role {
+    font-size: 18px;
+    color: #555;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+      border-bottom: 2px solid #007bff;
+      margin-bottom: 10px;
+      padding-bottom: 5px;
+      color: #007bff;
+    }
+
+    .company-role {
+      font-weight: 500;
+      margin-top: 10px;
+    }
+
+    .date {
+      float: right;
+      font-weight: 400;
+      color: #777;
+    }
+
+    .skills span {
+      display: inline-block;
+      background-color: #e9f1ff;
+      color: #0056b3;
+      padding: 4px 10px;
+      margin: 4px 6px 4px 0;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+
+    a {
+      color: #0056b3;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    ul { padding-left: 20px; }
+
+    @media (max-width: 576px) {
+      .date {
+        float: none;
+        display: block;
+        margin-top: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+    <!--  Resume container starts here-->
+    <div class="resume mt-4 mb-4">
+
+        <!-- Header -->
+        <div class="text-center mb-4">
+          <div class="name">{{ data.name }}</div>
+          <div class="role">{{ data.job_title }}</div>
+          <div class="mt-2 small">
+              <span><strong>📍 </strong> {{ data.location }}</span> |
+              <span><strong>📞 </strong> {{ data.phone }}</span> |
+              <span><strong>📧 </strong> {{ data.email }}</span> |
+              <span><a href="{{ data.linkedin }}" target="_blank">LinkedIn</a></span>
+          </div>
+        </div>
+
+        <!-- Summary -->
+        {% if data.summary %}
+            <div class="mb-4">
+              <div class="section-title">Profile Summary</div>
+              <p>{{ data.summary }}</p>
+            </div>
+        {% endif %}
+
+        <!-- Experience -->
+        {% if data.experience %}
+            <div class="mb-4">
+              <div class="section-title">Work Experience</div>
+              {% for exp in data.experience %}
+                <div>
+                    <div class="company-role">{{ exp.title }} @ {{ exp.company }} <span class="date">{{ exp.years }}</span></div>
+                    <ul>
+                      {% for bullet in exp.desc %}
+                        <li>{{ bullet }}</li>
+                      {% endfor %}
+                    </ul>
+                </div>
+              {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- Education -->
+        {% if data.education %}
+          <div class="mb-4">
+              <div class="section-title">Education</div>
+              {% for edu in data.education %}
+                <div>
+                    <div class="company-role">{{ edu.degree }} <span class="date">{{ edu.years }}</span></div>
+                    <p>{{ edu.institution }}</p>
+                </div>
+              {% endfor %}
+          </div>
+        {% endif %}
+
+        <!-- Skills -->
+        {% if data.skills %}
+          <div class="mb-4">
+              <div class="section-title">Skills</div>
+              <div class="skills">
+                {% for skill in data.skills %}
+                    <span>{{ skill }}</span>
+                {% endfor %}
+              </div>
+          </div>
+        {% endif %}
+
+        <!-- Projects -->
+        {% if data.projects %}
+            <div class="mb-4">
+                <div class="section-title">Projects</div>
+                <ul>
+                {% for proj in data.projects %}
+                    <li><strong>{{ proj.title }}</strong> – {{ proj.desc }}</li>
+                {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+    </div>
+    <!--  Resume container ends here-->
+
+    <!-- Download Button {Browser only) -->
+    {% if not pdf_mode %}
+        <div class="text-center mt-4">
+            <form action="/download" method="POST" style="display: inline;">
+                <input type="hidden" name="payload" value='{{ data | tojson }}'>
+                <input type="hidden" name="template" value='{{ template }}'>
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-outline-primary me-2">Download PDF</button>
+            </form>
+        </div>
+    {% endif %}
+
+    <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}
+    Contact Us – Resume Generator
+{% endblock %}
+{% block content %}
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const form = document.getElementById("contactForm");
+            const submitBtn = document.getElementById("submitButton");
+            const formHint = document.getElementById("formHint");
+
+            const validateForm = () => {
+                const name = form.querySelector("#name").value.trim();
+                const email = form.querySelector("#email").value.trim();
+                const message = form.querySelector("#msg").value.trim();
+
+                if (name && email.includes("@") && message) {
+                    submitBtn.disabled = false;
+                    formHint.style.display = "none";   // hide hint
+                } else {
+                    submitBtn.disabled = true;
+                    formHint.style.display = "block";  // show hint
+                }
+            };
+
+            // Run validation on input change
+            form.addEventListener("input", validateForm);
+
+            // Run validation once on load
+            validateForm();
+        });
+    </script>
+
+    <!-- Page Header-->
+    <header class="masthead mt-5">
+        <div class="container position-relative px-4 px-lg-5">
+            <div class="row gx-4 gx-lg-5 justify-content-center text-center">
+                <div class="col-md-10 col-lg-8 col-xl-7">
+                    <h1 class="fw-bold">Get In Touch</h1>
+                    <p class="mt-2 text-light small">Whether it's about opportunities, collaborations or just a hello, I'd love to hear from you.</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!--Flash messages-->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show text-center container mt-3" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+<!-- Main Content-->
+    <main class="mb-5">
+    <div class="container px-4 px-lg-5">
+        <div class="row gx-4 gx-lg-5 justify-content-center">
+            <div class="col-md-10 col-lg-8 col-xl-7">
+
+                <div class="card shadow-sm border-0 p-4">
+                    <p class="mt-2 text-light small">Fill out the form and I’ll get back to you shortly.</p>
+
+                    <form id="contactForm" action="/contact" method="post" novalidate>
+
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <!-- Honeypot field (hidden from users, visible to bots) -->
+                        <input type="text" name="website" style="display:none">
+
+                        <!-- Name -->
+                        <div class="form-floating mb-3">
+                            <input class="form-control" id="name" name="name" type="text" placeholder="Enter your name" required maxlength="50">
+                            <label for="name">Name</label>
+                            <div class="invalid-feedback">Name is required (max 50 characters).</div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="form-floating mb-3">
+                            <input class="form-control" id="email" name="email" type="email" placeholder="Enter your email" required>
+                            <label for="email">Email address</label>
+                            <div class="invalid-feedback">Please enter a valid email.</div>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="form-floating mb-3">
+                            <input class="form-control" name="phone_no" id="phone" type="tel" placeholder="Enter your phone number(Optional)" maxlength="10" pattern="^[0-9+\-\s()]*$"/>
+                            <label for="phone">Phone Number</label>
+                        </div>
+
+                        <!-- Message -->
+                        <div class="form-floating mb-3">
+                            <textarea class="form-control" id="msg" name="msg" placeholder="Enter your message here" style="height: 10rem" required maxlength="500"></textarea>
+                            <label for="msg">Message</label>
+                            <div class="invalid-feedback">Message is required (max 500 characters).</div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div>
+                            <button class="btn btn-gold btn-lg text-uppercase" id="submitButton" type="submit" disabled>Send Message ✉️</button>
+                            <small id="formHint" class="text-white d-block mt-2 text-light small">
+                                 Please fill out your name, email & message to enable the button.✍️
+                            </small>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

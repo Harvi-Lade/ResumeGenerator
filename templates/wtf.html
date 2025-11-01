@@ -1,0 +1,23 @@
+
+{% macro form_field(field, force_required=False) %}
+  {# force_required lets you show an asterisk and add `required` attribute for HTML5 validation #}
+  {% set is_required = force_required or field.flags.required %}
+  <div class="mb-3">
+    <label class="form-label" for="{{ field.id }}">
+      {{ field.label.text }}
+      {% if is_required %}<span class="text-danger">*</span>{% endif %}
+    </label>
+
+    {{ field(
+        class="form-control" + (" is-invalid" if field.errors else ""),
+        id=field.id,
+        required=is_required
+    ) }}
+
+    {% if field.errors %}
+      <div class="invalid-feedback">
+        {{ field.errors[0] }}
+      </div>
+    {% endif %}
+  </div>
+{% endmacro %}

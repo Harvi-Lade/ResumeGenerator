@@ -1,0 +1,166 @@
+<!--atsfriendly.html-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ATS Friendly Resume</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='fontawesome/css/all.min.css') }}">
+  <style>
+    body {
+      background-color: #ffffff;
+      font-family: 'Segoe UI', sans-serif;
+      color: #000;
+    }
+    .resume-container {
+      max-width: 960px;
+      margin: 2rem auto;
+      padding: 2rem;
+
+      {% if pdf_mode %}
+        border: none;
+      {% else %}
+        border: 1px solid #dee2e6;
+      {% endif %}
+    }
+    .name {
+      font-size: 2rem;
+      font-weight: 700;
+    }
+    .contact-info {
+      font-size: 0.95rem;
+    }
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      border-bottom: 1px solid #ccc;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.25rem;
+    }
+    .job-title {
+      font-weight: 600;
+    }
+    .date {
+      float: right;
+      font-size: 0.9rem;
+      color: #6c757d;
+    }
+    ul {
+      padding-left: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Resume container starts here  -->
+  <div class="resume-container">
+
+    <!-- Header -->
+    <div class="row mb-3">
+      <div class="col-md-8">
+        <div class="name">{{ data.name }}</div>
+        <div>{{ data.job_title }}</div>
+      </div>
+      <div class="col-md-4 text-md-end contact-info">
+        <div>Email: {{ data.email }}</div>
+        <div>Phone: {{ data.phone }}</div>
+        <div>LinkedIn: {{ data.linkedin }}</div>
+        <div>Location: {{ data.location }}</div>
+      </div>
+    </div>
+
+    <!-- Summary -->
+    {% if data.summary %}
+      <div>
+        <div class="section-title">Professional Summary</div>
+        <p>{{ data.summary }}</p>
+      </div>
+    {% endif %}
+
+    <!-- Skills -->
+    {% if data.skills %}
+      <div>
+        <div class="section-title">Skills</div>
+        <ul>
+          {% for skill in data.skills %}
+            <li>{{ skill }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    <!-- Work Experience -->
+    {% if data.experience %}
+      <div>
+        <div class="section-title">Work Experience</div>
+
+        {% for exp in data.experience %}
+          <div class="mb-3">
+            <div class="job-title">{{ exp.title }} – {{ exp.company }}</div>
+            <div class="date">{{ exp.years }}</div>
+            <ul>
+              {% for bullet in exp.desc %}
+                <li>{{ bullet }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endfor %}
+
+      </div>
+    {% endif %}
+
+    <!-- Education -->
+    {% if data.education %}
+      <div>
+        <div class="section-title">Education</div>
+        {% for edu in data.education %}
+          <p><strong>{{ edu.degree }}</strong><br>{{ edu.institution }}, {{ edu.years }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <!-- Certifications -->
+    {% if data.certifications %}
+      <div>
+        <div class="section-title">Certifications</div>
+        <ul>
+          {% for cert in data.certifications %}
+            <li>{{ cert.cert_name }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    <!-- Projects -->
+    {% if data.projects %}
+      <div>
+        <div class="section-title">Projects</div>
+        <ul>
+          {% for project in data.projects %}
+            <li><strong>{{ project.title }}</strong> – {{ project.desc }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+  </div>
+  <!-- Resume container ends here  -->
+
+  <!-- Download PDF Button (only in browser) -->
+  {% if not pdf_mode %}
+    <div class="text-center mt-4">
+      <form action="/download" method="POST" style="display: inline;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="payload" value='{{ data | tojson }}'>
+        <input type="hidden" name="template" value='{{ template }}'>
+        <button class="btn btn-outline-primary me-2" type="submit">Download PDF</button>
+      </form>
+    </div>
+  {% endif %}
+
+  <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+</body>
+</html>

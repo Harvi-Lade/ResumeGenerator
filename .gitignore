@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual Environment
+.venv/
+venv/
+env/
+ENV/
+
+# IDE / OS
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Flask / config
+instance/
+temp_data/
+*.db
+*.sqlite3
+.env
+.env.*
+
+# Build / distribution
+dist/
+build/
+*.egg-info/

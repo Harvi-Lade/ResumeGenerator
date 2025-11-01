@@ -1,0 +1,559 @@
+{% from "wtf.html" import form_field %}
+
+<!--<!DOCTYPE html>-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Resume Form</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='fontawesome/css/all.min.css') }}">
+
+    <style>
+        .remove-btn {
+            float: right;
+            cursor: pointer;
+            color: red;
+        }
+        small.text-muted {
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container mt-5 mb-5">
+        <h1 class="fw-bold text-center">Build Your Resume🚀</h1>
+        <h4 class="text-muted text-center mb-5">You're customizing the {{ chosen_template }} layout.</h4>
+
+        <form method="POST" action="{{ url_for('form', template=template) }}" enctype="multipart/form-data" id="resumeForm" onsubmit="return validateAllSections()" novalidate>
+
+            {{ form.hidden_tag() }} {# includes CSRF + hidden 'template' #}
+            {{ form.template }}
+
+            <!-- Personal Info -->
+            <div class="mb-4">
+                <h5 class="fw-bold text-primary"><i class="fas fa-user"></i> Personal Information</h5>
+                <div class="row">
+                    <div class="col-md-6 mb-2">{{ form_field(form.name) }}</div>
+                    <div class="col-md-6 mb-2">{{ form_field(form.job_title) }}</div>
+
+                    {% if template not in ["template2", "template3", "template5"] %}
+                      <div class="col-md-6 mb-2">
+                        {{ form_field(form.location, force_required=(template in ["template1","template4","template6"])) }}
+                      </div>
+                    {% endif %}
+
+                    <div class="col-md-6 mb-2">{{ form_field(form.phone) }}</div>
+                    <div class="col-md-6 mb-2">{{ form_field(form.email) }}</div>
+                    <div class="col-md-6 mb-2">{{ form_field(form.linkedin, force_required=True) }}</div>
+                </div>
+
+                {% if template == "template4" %}
+                    <div class="mt-4">
+                        <h5 class="fw-bold text-primary"><i class="fas fa-image"></i> Upload Profile Image</h5>
+                        {{ form_field(form.profile_image) }}
+                        <small class="text-muted">Upload PNG/JPG under 2MB. Upload a square headshot for best results.</small>
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Summary -->
+            <div class="mb-5">
+                <h5 class="fw-bold text-primary"><i class="fas fa-info-circle"></i>Professional Summary</h5>
+                {{ form_field(form.summary) }}
+                <small class="text-muted">
+                    Tip: Write a brief 2–4 line summary. Highlight your experience, strengths, and what you're seeking. Avoid buzzwords.
+                </small>
+            </div>
+
+            <!-- Skills -->
+            <div class="mb-5">
+                <h5 class="fw-bold text-primary"><i class="fas fa-cogs"></i> Skills</h5>
+                {{ form_field(form.skills) }}
+                <small class="text-muted">
+                    Tip: Group by: Languages, Frontend, Backend, Tools, Databases.
+                </small>
+            </div>
+
+            <!-- Work Experience -->
+            <div class="mb-5 section" id="experience-section">
+                <h5 class="fw-bold text-primary">
+                    <i class="fas fa-briefcase"></i> Work Experience
+                    <button type="button" data-action="add" class="btn btn-sm btn-outline-primary">+ Add</button>
+                    <button type="button" data-action="clear" class="btn btn-sm btn-outline-danger">Clear</button>
+                </h5>
+
+                <!-- set data-min/data-max to match WTForms FieldList min/max -->
+                <div id="experience" class="entries" data-min="0" data-max="3">
+                    {% if form.experience|length %}
+                    {# Render entries from WTForms if they exist #}
+                        {% for subform in form.experience %}
+                            <div class="border p-3 mb-3 rounded entry-block">
+                                {{ form_field(subform.title) }}
+                                {{ form_field(subform.company) }}
+                                {{ form_field(subform.years) }}
+                                {{ form_field(subform.desc) }}
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                    {# Render one "starter" empty block manually with placeholders #}
+                        <div class="border p-3 mb-3 rounded entry-block">
+                            <label class="form-label">Job Title</label>
+                            <input type="text" name="experience-0-title" class="form-control mb-2" placeholder="e.g., Frontend Developer">
+
+                            <label class="form-label">Company</label>
+                            <input type="text" name="experience-0-company" class="form-control mb-2" placeholder="🏢 e.g., Infosys">
+
+                            <label class="form-label">Years | Location</label>
+                            <input type="text" name="experience-0-years" class="form-control mb-2" placeholder="📆 e.g., 2021 - Present | Remote / Bengaluru">
+
+                            <label class="form-label">Description</label>
+                            <textarea name="experience-0-desc" class="form-control" rows="3" placeholder="e.g., Led frontend overhaul using React; improved performance by 40%; collaborated with cross-functional team."></textarea>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Template used when user clicks "+ Add" -->
+                <template id="experience-template">
+                    <div class="border p-3 mb-3 rounded entry-block">
+                        <label class="form-label">Job Title</label>
+                        <input type="text" name="experience-__index__-title" class="form-control mb-2" placeholder="e.g., Frontend Developer">
+
+                        <label class="form-label">Company</label>
+                        <input type="text" name="experience-__index__-company" class="form-control mb-2" placeholder="🏢 e.g., Infosys">
+
+                        <label class="form-label">Years | Location</label>
+                        <input type="text" name="experience-__index__-years" class="form-control mb-2" placeholder="📆 e.g., 2021 - Present | Remote / Bengaluru">
+
+                        <label class="form-label">Description</label>
+                        <textarea name="experience-__index__-desc" class="form-control" rows="3" placeholder="e.g., Led frontend overhaul using React; improved performance by 40%; collaborated with cross-functional team."></textarea>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Education -->
+            <div class="mb-5 section" id="education-section">
+                <h5 class="fw-bold text-primary"><i class="fas fa-user-graduate"></i> Education
+                    <button type="button" data-action="add" class="btn btn-sm btn-outline-primary">+ Add</button>
+                    <button type="button" data-action="clear" class="btn btn-sm btn-outline-danger">Clear</button>
+                </h5>
+
+                <div id="education" class="entries" data-min="1" data-max="3">
+                    {% for subform in form.education %}
+                        <div class="border p-3 mb-3 rounded entry-block">
+                        {{ form_field(subform.degree) }}
+                        {{ form_field(subform.institution) }}
+                        {{ form_field(subform.years) }}
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <template id="education-template">
+                    <div class="border p-3 mb-3 rounded entry-block">
+                        <label class="form-label">Degree</label>
+                        <input type="text" name="education-__index__-degree" class="form-control mb-2">
+
+                        <label class="form-label">Institution</label>
+                        <input type="text" name="education-__index__-institution" class="form-control mb-2">
+
+                        <label class="form-label">Years</label>
+                        <input type="text" name="education-__index__-years" class="form-control mb-2">
+                    </div>
+                </template>
+            </div>
+            
+            <!-- Projects -->
+            {% if template != "template3" %}
+                <div class="mb-5 section" id="projects-section">
+                    <h5 class="fw-bold text-primary"><i class="fas fa-project-diagram"></i> Projects
+                        <button type="button" data-action="add" class="btn btn-sm btn-outline-primary">+ Add</button>
+                        <button type="button" data-action="clear" class="btn btn-sm btn-outline-danger">Clear</button>
+                    </h5>
+
+                    <div id="projects" class="entries" data-min="1" data-max="3">
+                        {% for project in form.projects %}
+                            <div class="border p-3 mb-3 rounded entry-block">
+                                {{ form_field(project.title, force_required=True) }}
+                                {{ form_field(project.desc, force_required=True) }}
+                                <small class="text-muted">Tip: Use key verbs: Developed, Built, Designed, Automated, Integrated...</small>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <template id="projects-template">
+                        <div class="border p-3 mb-3 rounded entry-block">
+
+                            <input class="form-control mb-2" name="projects-__index__-title" placeholder="Project Name">
+                            <textarea class="form-control" name="projects-__index__-desc" rows="2" placeholder="Highlight features, tech used, problem solved"></textarea>
+                        </div>
+                    </template>
+                </div>
+            {% endif %}
+
+            <!-- Certifications -->
+            {% if template not in ["template4","template5","template6"] %}
+                <div class="mb-5 section" id="certifications-section">
+                    <h5 class="fw-bold text-primary"><i class="fas fa-certificate"></i> Certifications
+                        <button type="button" data-action="add" class="btn btn-sm btn-outline-primary">+ Add</button>
+                        <button type="button" data-action="clear" class="btn btn-sm btn-outline-danger">Clear</button>
+                    </h5>
+
+                    <div id="certifications" class="entries" data-min="1" data-max="5">
+                        {% for cert in form.certifications %}
+                            <div class="border p-3 mb-3 rounded entry-block">
+                                {{ form_field(cert.cert_name, force_required=(template in ["template1","template2","template3"])) }}
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <template id="certifications-template">
+                        <div class="border p-3 mb-3 rounded entry-block">
+                            <input class="form-control mb-2" name="certifications___index__" placeholder="Certification Name and Issuer" required>
+                        </div>
+                    </template>
+                </div>
+            {% endif %}
+
+            <div class="text-center">
+                <button type="submit" id="submitText" class="btn btn-dark">
+                    {{ form.submit.label.text }}
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        (function () {
+            /** Section IDs managed by this script */
+            const SECTION_IDS = ["experience", "education", "projects", "certifications"];
+
+            // ---Helper Functions ---
+            function getContainer(sectionId) {
+                return document.getElementById(sectionId);
+            }
+
+            function getSectionEl(sectionId) {
+                return document.getElementById(sectionId + "-section");
+            }
+
+            function getBlocks(container) {
+                return Array.from(container.querySelectorAll(".entry-block"));
+            }
+
+            function nodeInputs(block) {
+                return Array.from(block.querySelectorAll("input, textarea, select"));
+            }
+
+            function isBlockComplete(block) {
+                const inputs = nodeInputs(block);
+                if (inputs.length === 0) return true; // no fields -> treat as complete
+                return inputs.every(i => i.value.trim() !== "");
+            }
+
+            function isBlockEmpty(block) {
+                const inputs = nodeInputs(block);
+                if (inputs.length === 0) return true;
+                return inputs.every(i => i.value.trim() === "");
+            }
+
+            function replaceIndexInClone(clone, index) {
+                clone.querySelectorAll("[name]").forEach(el => {
+                    const nm = el.getAttribute("name");
+                    if (!nm) return;
+                    el.setAttribute("name", nm.replace(/__index__|___index__/g, index));
+                });
+            }
+
+            // Ensure container has at least one entry-block so the UI never "vanishes"
+            function ensureStarterBlock(container, sectionId) {
+                const blocks = getBlocks(container);
+                if (blocks.length === 0) {
+                    const tpl = document.getElementById(sectionId + "-template");
+                    if (tpl && tpl.content) {
+                        const clone = tpl.content.cloneNode(true);
+                        replaceIndexInClone(clone, 0);
+                        container.appendChild(clone);
+                    } else {
+                        // fallback minimal block
+                        const div = document.createElement("div");
+                        div.className = "entry-block border p-3 mb-3 rounded";
+                        container.appendChild(div);
+                    }
+                }
+            }
+
+            // Remove client-side leftover .is-invalid that do not have server-side invalid-feedback text
+            function tidyClientInvalids() {
+                document.querySelectorAll("input.is-invalid, textarea.is-invalid, select.is-invalid").forEach(el => {
+                    const controlWrapper = el.closest(".mb-3");
+                    if (!controlWrapper) {
+                        el.classList.remove("is-invalid");
+                        return;
+                    }
+                    const fb = controlWrapper.querySelector(".invalid-feedback");
+                    if (!fb || !fb.textContent.trim()) el.classList.remove("is-invalid");
+                });
+            }
+
+            // enforce conditional required attributes inside a block
+            function enforceConditionalRequired(block, sectionId) {
+                if (!block) return;
+                const inputs = Array.from(block.querySelectorAll("input, textarea"));
+                if (inputs.length === 0) return;
+
+                const anyFilled = inputs.some(i => i.value.trim() !== "");
+                if (anyFilled) {
+                    inputs.forEach(i => i.setAttribute("required", "required"));
+                } else {
+                    if (sectionId === "experience") {
+                        // experience: allow fully empty blocks
+                        inputs.forEach(i => i.removeAttribute("required"));
+                    } else {
+                        // non-experience: first block always required
+                        const container = document.getElementById(sectionId);
+                        const firstBlock = container.querySelector(".entry-block");
+                        if (block === firstBlock) {
+                            inputs.forEach(i => i.setAttribute("required", "required"));
+                        } else {
+                            inputs.forEach(i => i.removeAttribute("required"));
+                        }
+                    }
+                }
+            }
+
+            // ---------- Per-section init ----------
+            function initSection(sectionId) {
+                const sectionEl = getSectionEl(sectionId);
+                const container = getContainer(sectionId);
+                if (!sectionEl || !container) return null;
+
+                const minEntries = parseInt(container.dataset.min || "0", 10);
+                const maxEntries = parseInt(container.dataset.max || "3", 10);
+                const addBtn = sectionEl.querySelector("[data-action='add']");
+                const clearBtn = sectionEl.querySelector("[data-action='clear']");
+                ensureStarterBlock(container, sectionId);
+
+                /** Update Add/Clear button states */
+                function updateButtons() {
+                    const blocks = getBlocks(container);
+                    const count = blocks.length;
+                    const last = blocks[count - 1];
+
+                    // Add: enabled only when last block is fully completed AND not at max
+                    const lastComplete = last ? isBlockComplete(last) : false;
+                    if (addBtn) addBtn.disabled = !(lastComplete && count < maxEntries);
+
+                    // Clear: disabled only if single block AND (minEntries>=1 and that single block is empty)
+                    if (clearBtn) {
+                        if (count > 1) {
+                            clearBtn.disabled = false;
+                        } else {
+                              const onlyEmpty = (count === 1 && isBlockEmpty(blocks[0]));
+                              clearBtn.disabled = (onlyEmpty && minEntries >= 1);
+                              if (minEntries === 0) clearBtn.disabled = false; // allow clearing fields when minEntries==0
+                        }
+                    }
+                }
+
+                // Add Button
+                if (addBtn) {
+                    addBtn.addEventListener("click", function (ev) {
+                        ev.preventDefault();
+                        const blocks = getBlocks(container);
+                        const last = blocks[blocks.length - 1];
+
+                        // require last block to be complete before adding
+                        if (!last || !isBlockComplete(last)) {
+                            if (last) {
+                                nodeInputs(last).forEach(f => { if (!f.value.trim()) f.classList.add("is-invalid"); });
+                                const firstMissing = last.querySelector("input.is-invalid, textarea.is-invalid, select.is-invalid");
+                                if (firstMissing) {
+                                    firstMissing.scrollIntoView({ behavior: "smooth", block: "center" });
+                                    firstMissing.focus();
+                                }
+                            }
+                            return;
+                        }
+
+                        if (blocks.length >= maxEntries) return;
+
+                        // Clone template
+                        const tpl = document.getElementById(sectionId + "-template");
+                        if (!tpl) return;
+
+                        const index = blocks.length;
+                        const clone = tpl.content.cloneNode(true);
+                        replaceIndexInClone(clone, index);
+                        container.appendChild(clone);
+
+                        // Enforce required on the new block
+                        enforceConditionalRequired(container.lastElementChild, sectionId);
+                        updateButtons();
+                    });
+                }
+
+                // Clear Button
+                if (clearBtn) {
+                    clearBtn.addEventListener("click", function (ev) {
+                        ev.preventDefault();
+                        const blocks = getBlocks(container);
+                        if (blocks.length > 1) {
+                            // remove only the last block
+                            blocks[blocks.length - 1].remove();
+                        } else if (blocks.length === 1) {
+                            // clear fields if only one block exists
+                            nodeInputs(blocks[0]).forEach(f => {
+                                f.value = "";
+                                f.classList.remove("is-invalid");
+                            });
+                        } else {
+                            ensureStarterBlock(container, sectionId);
+                        }
+                        updateButtons();
+                    });
+                }
+
+                // --- Live input validation ---
+                container.addEventListener("input", function (e) {
+                    const t = e.target;
+                    if (!t) return;
+                    if (t.tagName === "INPUT" || t.tagName === "TEXTAREA") {
+                        if (t.value.trim()) t.classList.remove("is-invalid");
+                        // Enforce required dynamically
+                        enforceConditionalRequired(t.closest(".entry-block"), sectionId);
+                        updateButtons();
+                    }
+                });
+
+                // initial state
+                updateButtons();
+
+                // expose update for pageshow etc.
+                return updateButtons;
+            }
+
+            // initialize all sections & tidy invalids
+            let updateFns = {};
+            function initAll() {
+                SECTION_IDS.forEach(id => {
+                    const fn = initSection(id);
+                    if (fn) updateFns[id] = fn;
+                });
+                tidyClientInvalids();
+            }
+
+            // --- validate all sections on submit ---
+            // returns { valid: bool, firstInvalid: Element|null }
+            function validateAllSections() {
+                let firstInvalid = null;
+                let overallValid = true;
+
+                SECTION_IDS.forEach(sectionId => {
+                    const container = getContainer(sectionId);
+                    if (!container) return;
+
+                    const blocks = getBlocks(container);
+                    if (blocks.length === 0) {
+                        // ensure a starter exists and mark invalid for non-experience sections
+                        ensureStarterBlock(container, sectionId);
+                    }
+
+                    // Experience may be completely empty -> that's valid.
+                    if (sectionId === "experience") {
+                        // if every block empty => OK (skip)
+                        const allEmpty = blocks.every(b => isBlockEmpty(b));
+                        if (allEmpty) return; // nothing to mark
+
+                        // otherwise if any partially filled -> mark missing fields invalid
+                        for (const block of blocks) {
+                            const inputs = nodeInputs(block);
+                            if (inputs.length === 0) continue;
+                            const filled = inputs.filter(i => i.value.trim() !== "");
+                            const anyFilled = filled.length > 0;
+                            const allFilled = filled.length === inputs.length;
+                            if (anyFilled && !allFilled) {
+                                inputs.forEach(i => {
+                                    if (!i.value.trim()) i.classList.add("is-invalid");
+                                });
+                                if (!firstInvalid) firstInvalid = block.querySelector("input.is-invalid, textarea.is-invalid, select.is-invalid");
+                                overallValid = false;
+                                // continue to mark other blocks too (so user sees all invalids)
+                            }
+                        }
+                        return;
+                    }
+
+                    // For non-experience sections:
+                    // if all blocks empty -> that's invalid at least one block should be filled
+                    // if any block partially filled -> mark invalid
+                    const allEmpty = blocks.every(b => isBlockEmpty(b));
+                    if (allEmpty) {
+                        // Mark fields in the first block as invalid to show the user where to start
+                        const firstBlock = blocks[0];
+                        nodeInputs(firstBlock).forEach(i => i.classList.add("is-invalid"));
+                        if (!firstInvalid) firstInvalid = firstBlock.querySelector("input.is-invalid, textarea.is-invalid, select.is-invalid");
+                        overallValid = false;
+                    } else {
+                        for (const block of blocks) {
+                            const inputs = nodeInputs(block);
+                            if (inputs.length === 0) continue;
+                            const filled = inputs.filter(i => i.value.trim() !== "");
+                            if (filled.length > 0 && filled.length < inputs.length) {
+                                // partially filled
+                                inputs.forEach(i => {
+                                    if (!i.value.trim()) i.classList.add("is-invalid");
+                                });
+                                if (!firstInvalid) firstInvalid = block.querySelector("input.is-invalid, textarea.is-invalid, select.is-invalid");
+                                overallValid = false;
+                            }
+                        }
+                    }
+                });
+
+                return { valid: overallValid, firstInvalid };
+            }
+
+            // ---------- boot ----------
+            document.addEventListener("DOMContentLoaded", initAll);
+            // re-init on pageshow (bfcache/back navigation)
+            window.addEventListener("pageshow", function (ev) { initAll(); });
+
+            // ---------- form submit handling ----------
+            const form = document.getElementById("resumeForm");
+            if (form) {
+                form.addEventListener("submit", function (e) {
+                    // run our section validations
+                    const result = validateAllSections();
+                    let firstInvalid = result.firstInvalid;
+
+                    if (!result.valid) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                    }
+
+                    // Browser HTML5 validation fallback
+                    if (!form.checkValidity()) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        // prefer the first custom invalid if present; otherwise pick the first :invalid
+                        if (!firstInvalid) firstInvalid = form.querySelector(":invalid");
+                    }
+
+                    if (firstInvalid) {
+                        firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+                        try { firstInvalid.focus(); } catch (err) {}
+                    }
+
+                    form.classList.add("was-validated");
+                });
+            }
+
+            // Expose for debugging/testing
+            window.__resumeFormHelpers = { initAll, validateAllSections };
+
+        })();
+    </script>
+
+</body>
+</html>

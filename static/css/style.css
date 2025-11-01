@@ -1,0 +1,1003 @@
+/* --------- Global Reset & Root Variables --------- */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Urbanist", sans-serif;
+}
+
+:root {
+  /* Brand palette */
+  --color-primary: #e5db2f;
+  --color-primary-dark: #FFD700; /* Blue 800 */
+  --color-secondary: #f97316; /* Orange accent */
+  --color-accent: #10b981;    /* Green accent */
+
+  /* Neutrals */
+  --color-light: #f5f5f5;   /* Soft white */
+  --color-dark: #181818;
+  --color-muted: #64748b;  /* Muted gray for text */
+
+  /* Text */
+  --text-logo: var(--color-primary);
+  --text-body: var(--color-muted);
+  --text-light: var(--color-light);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #BA8B02;  /* fallback */
+  background: -webkit-linear-gradient(to bottom, var(--color-dark), #BA8B02);
+  background: linear-gradient(to bottom, var(--color-dark), #BA8B02);
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #f1f1f1; /* makes text visible on dark bg */
+}
+
+@media print {
+  body {
+    margin: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .resume-container {
+    border: none !important;
+  }
+}
+
+/* --------- Headings & Typography --------- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  color: #fff; /* consistent heading color */
+}
+
+.section-heading {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s ease;
+  color: var(--color-primary); /* golden heading */
+  font-weight: 700;
+  text-transform: uppercase;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.section-heading.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.section-text {
+  color: var(--color-light); /* soft white */
+  line-height: 1.7;
+  font-size: 1.1rem;
+}
+
+.section-text .highlights {
+  color: var(--color-primary); /* same as your button gold */
+  font-weight: 600;
+}
+
+/* --------- Navbar --------- */
+.navbar-dark .nav-link {
+  color: #fff;
+  transition: color 0.3s ease;
+}
+.navbar-dark .nav-link:hover,
+.navbar-dark .nav-link.active {
+  color: #BA8B02;
+  text-decoration: underline;
+}
+
+/* --------- Links --------- */
+a {
+  color: #BA8B02;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+a:hover {
+  color: #FFD700;
+}
+
+/* --------- Buttons --------- */
+/* Primary Gold Button */
+.btn-gold {
+  background: linear-gradient(135deg, #FFD700, #E5C100);
+  color: var(--color-dark);
+  border: none;
+  font-weight: 600;
+  padding: 0.7rem 1.5rem;
+  border-radius: 50px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-gold:hover {
+  background: linear-gradient(135deg, #E5C100, #FFD700);
+  color: #000;
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(255, 215, 0, 0.4);
+}
+.btn-gold::after {
+  content: "";
+  position: absolute;
+  left: -100%;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.25);
+  transition: left 0.3s ease;
+}
+.btn-gold:hover::after {
+  left: 100%;
+}
+
+/* Secondary Outline Button */
+.btn-outline-gold {
+  border: 2px solid #FFD700;
+  color: #FFD700;
+  background: transparent;
+  font-weight: 500;
+  border-radius: 50px;
+  padding: 0.6rem 1.4rem;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-gold:hover {
+  background: #FFD700;
+  color: var(--color-dark);
+  transform: scale(1.03);
+}
+
+/* --------- Cards (How It Works) --------- */
+.card {
+  background: #1f1f1f;
+  border: 1px solid rgba(186, 139, 2, 0.4);
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(186, 139, 2, 0.3);
+}
+
+.card .fa {
+  font-size: 2.5rem;
+  color: #FFD700;
+  margin-bottom: 1rem;
+  transition: color 0.3s ease;
+}
+.card:hover .fa {
+  color: #BA8B02;
+}
+
+.card-title {
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+.card-text {
+  color: #B0B0B0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+/* --------- Template Section --------- */
+.template-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  /* height: 511px; */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+/* Templates 1–3 */
+.template-1 .template-card { height: 511px; }
+.template-2 .template-card { height: 511px; }
+.template-3 .template-card { height: 511px; }
+
+/* Templates 4–6 */
+.template-4 .template-card { height: 418px; }
+.template-5 .template-card { height: 418px; }
+.template-6 .template-card { height: 348px; }
+@media (max-width: 991px) {
+  #templates-late .template-card { height: auto; }
+}
+@media (max-width: 767px) {
+  #templates-late .template-card { height: auto; }
+}
+
+.template-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* filter: brightness(0.9) saturate(0.9); */
+  /* transition: transform 0.4s ease, filter 0.4s ease; */
+  transition: filter 0.4s ease;
+}
+.template-card:hover .template-image {
+  /* transform: scale(1.05); */
+  /* filter: brightness(1) saturate(1); */
+  filter: brightness(1.1);
+}
+.template-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.75); /* solid dark */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transform: translateY(-100%);
+  transition: transform 0.5s ease;
+}
+.template-card:hover .template-overlay {
+  /* opacity: 1; */
+  transform: translateY(0);
+}
+
+/* Desktop heights */
+.template-4 .template-card {
+    height: 418px;
+}
+.template-4 .template-image-wrapper {
+    height: 423px;
+}
+
+.template-5 .template-card {
+    height: 418px;
+}
+.template-5 .template-image-wrapper {
+    height: 490px;
+}
+
+.template-6 .template-card {
+    height: 348px;
+}
+.template-6 .template-image-wrapper {
+    height: 350px;
+}
+
+
+/* --------- Video --------- */
+.video-container {
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 16 / 10; /* rectangle proportion */
+  height: auto;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(229, 245, 89, 0.65);
+  margin: 0 auto;          /* centers on smaller screens */
+  position: relative;
+}
+.video-container video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: #fff;
+  filter: contrast(1.1) brightness(0.95) saturate(1.2);
+}
+.video-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(45deg, rgba(255,255,255,0.1), rgba(0,0,0,0.25));
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* --------- About Glass Card --------- */
+.glass-card {
+  /* background: rgba(255,255,255,0.08); linear-gradient(135deg, #e9d044, #a19737, #b0ae62); linear-gradient(135deg, #5c5739, #645e2c, #b8b64f)*/
+  background: linear-gradient(135deg, #1f1f1f, #444, #ba8b02);
+  border-radius: 1.5rem;
+  backdrop-filter: blur(8px);
+  max-width: 800px;
+  width: 100%;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+}
+.glass-card:hover {
+  box-shadow: 0 12px 30px rgba(186,139,2,0.8);
+  transition: 0.3s ease;
+}
+.about-glass-img img {
+  width: 130px;
+  height: 130px;
+  border: 4px solid #fff;
+  margin-top: -80px;
+}
+
+/* ---------- CTA section --------- */
+.cta-strip {
+  background: linear-gradient(to right, var(--color-dark), #BA8B02);
+  border-radius: 0.5rem;
+  margin: 2rem auto;
+}
+.cta-illustration {
+  max-width: 80px;
+  filter: drop-shadow(0px 3px 6px rgba(0,0,0,0.4));
+}
+
+/* --------- Footer --------- */
+#site-footer {
+  background: #000;
+  color: #fff;
+  font-size: 0.9rem;
+  padding-top: 2rem;
+}
+#site-footer a {
+  color: #e6e6e6;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+#site-footer a:hover,
+#site-footer a:focus {
+  color: #BA8B02 !important; /* gold highlight */
+  transform: translateY(-2px);
+}
+#site-footer .btn-outline-light {
+  color: #e6e6e6;
+  border-color: rgba(255,255,255,0.2);
+  transition: all 0.3s ease;
+}
+#site-footer .btn-outline-light:hover {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  transform: scale(1.05);
+}
+#site-footer .fst-italic {
+  color: #aaa;
+}
+#site-footer hr {
+  border-color: #222;
+  opacity: 0.6;
+}
+#back-to-top {
+  cursor: pointer;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+#back-to-top:hover {
+  color: #BA8B02 !important;
+}
+#site-footer .small {
+  color: #bfbfbf;
+}
+
+
+/* Text used */
+.u-text-primary {
+  color: var(--color-secondary) !important;
+}
+.u-text-accent {
+  color: var(--color-muted) !important;
+}
+.section-text {
+  color: #eaeaea;  /* light gray for softer readability */
+  font-size: 1.05rem;
+}
+
+/* ========================= Headings ========================= */
+h1, h3 {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ---------- Navbar Responsiveness ---------- */
+
+/* Mobile adjustments */
+@media (max-width: 992px) {
+  .navbar {
+    padding: 1rem 1.2rem;
+  }
+
+  .navbar-brand {
+    font-size: 1.2rem;
+  }
+
+  .navbar-collapse {
+    background-color: rgba(0, 0, 0, 0.9);
+    border-radius: 8px;
+    margin-top: 0.8rem;
+    padding: 1rem 0;
+  }
+
+  .navbar-nav .nav-item {
+    margin: 0.4rem 0;
+  }
+
+  .navbar-nav .nav-link {
+    font-size: 1.05rem;
+  }
+
+  /* Show button below links when collapsed */
+
+  .navbar .btn-gold {
+    display: block;
+    margin: 1rem auto 0;
+    width: 70%;
+  }
+
+  .d-none.d-lg-block {
+    display: none !important;
+  }
+}
+
+/* Small mobile (extra fine-tuning) */
+@media (max-width: 480px) {
+  .navbar-brand {
+    font-size: 1rem;
+  }
+  .navbar {
+    padding: 0.8rem 1rem;
+  }
+  .navbar .btn-gold {
+    width: 90%;
+  }
+}
+
+/* ---------------- HERO SECTION RESPONSIVE ---------------- */
+
+/* Hero section responsiveness - tablet and mobile only */
+@media (max-width: 991px) {
+  /* Stack text and center everything */
+  .hero-section .row.align-items-center {
+    flex-direction: column !important;
+  }
+
+  /* Center text content only on small screens */
+  .hero-section .d-flex.flex-column.align-items-start {
+    align-items: center !important;  /* horizontal center */
+    text-align: center !important;   /* text & headings center */
+  }
+
+  /* Heading sizes for tablet */
+  .hero-section h1 {
+    font-size: 2.2rem !important;
+  }
+  .hero-section h3 {
+    font-size: 1.2rem !important;
+  }
+
+  /* Paragraph readability */
+  .hero-section .section-text {
+    font-size: 1rem !important;
+    line-height: 1.5 !important;
+  }
+
+  /* Button adjustments */
+  .hero-section .btn-gold {
+    font-size: 0.95rem !important;
+    padding: 0.6rem 1.5rem !important;
+  }
+
+  /* Video container size & center */
+  .hero-section .video-container {
+    max-width: 360px !important;
+    margin: 1.5rem auto 0 auto !important;
+  }
+}
+
+@media (max-width: 767px) {
+  /* Mobile tweaks */
+  .hero-section h1 {
+    font-size: 1.8rem !important;
+  }
+  .hero-section h3 {
+    font-size: 1rem !important;
+  }
+  .hero-section .section-text {
+    font-size: 0.95rem !important;
+    line-height: 1.4 !important;
+  }
+  .hero-section .btn-gold {
+    font-size: 0.9rem !important;
+    padding: 0.5rem 1.2rem !important;
+  }
+  .hero-section .video-container {
+    max-width: 280px !important;
+    margin: 1rem auto 0 auto !important;
+  }
+}
+
+
+/* ========================= CARDS RESPONSIVENESS ========================= */
+
+/* Tablet (768px–991px) */
+@media (max-width: 991px) {
+  /* Cards max width and center alignment */
+  .cards-section .card {
+    max-width: 320px;       /* slightly smaller than desktop */
+    margin: 0.75rem auto;   /* centers cards in row */
+    padding: 1.2rem;        /* slightly less padding */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .cards-section .card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(186, 139, 2, 0.3);
+}
+
+  /* Icons & headings */
+  .cards-section .card .fa {
+    font-size: 2rem;
+      transition: color 0.3s ease, transform 0.3s ease;
+  }
+  .cards-section .card:hover .fa {
+  color: #BA8B02;
+  transform: scale(1.1);  /* slight scale up on hover */
+}
+  .cards-section .card-title {
+    font-size: 1.2rem;
+  }
+  .cards-section .card-text {
+    font-size: 0.9rem;
+  }
+
+  /* Adjust row spacing for 2-per-row layout */
+  .cards-section .row {
+    justify-content: center;
+    gap: 1rem;              /* uniform spacing between cards */
+  }
+}
+
+/* Tablet (768px–991px) */
+@media (max-width: 991px) {
+  .cards-section .card:hover {
+    transform: translateY(-6px); /* slightly less lift */
+    box-shadow: 0 8px 18px rgba(186, 139, 2, 0.25);
+  }
+
+  .cards-section .card .fa:hover {
+    transform: scale(1.08);
+  }
+}
+
+/* Mobile (below 768px) */
+@media (max-width: 767px) {
+  /* Full width stacked cards */
+    .cards-section .card:hover {
+    transform: translateY(-4px); /* subtle lift */
+    box-shadow: 0 6px 12px rgba(186, 139, 2, 0.2);
+  }
+
+  .cards-section .card .fa:hover {
+    transform: scale(1.05);
+  }
+  .cards-section .card {
+    max-width: 100%;        /* full width */
+    margin: 0 auto 1.5rem auto; /* vertical spacing between cards */
+    padding: 1rem;          /* reduce padding for smaller screens */
+  }
+
+  /* Scale icons, headings, text */
+  .cards-section .card .fa {
+    font-size: 1.8rem;
+  }
+  .cards-section .card-title {
+    font-size: 1.1rem;
+  }
+  .cards-section .card-text {
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+
+  /* Center row for stacked cards */
+  .cards-section .row {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+}
+
+/* ---------- Templates Section Responsiveness ---------- */
+
+/* Tablet and below: stack all cards vertically */
+@media (max-width: 991px) {
+  #templates .col-lg-4,
+  #templates .col-md-6 {
+    flex: 0 0 100%;       /* full width */
+    max-width: 100%;
+    margin: 0 auto 2rem;  /* spacing between cards */
+  }
+
+  /* Adjust template card height for smaller screens */
+  #templates .template-card {
+    height: auto;
+    min-height: 420px;    /* enough to accommodate image + overlay */
+  }
+
+  /* Image inside card */
+  #templates .template-image {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;    /* fills card perfectly */
+    border-radius: 16px;  /* same as desktop */
+  }
+
+  /* Overlay adjustments */
+  #templates .template-overlay {
+    padding: 1rem;
+  }
+
+  /* Card body text */
+  #templates .template-overlay h5 {
+    font-size: 1.1rem;    /* readable on tablet/mobile */
+  }
+
+  #templates .template-overlay p {
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  /* Buttons */
+  #templates .template-overlay .btn {
+    font-size: 0.95rem;
+    padding: 0.5rem 1rem;
+  }
+
+  /* Center overlay content */
+  #templates .template-overlay .card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  /* Bottom 'Unlock All Templates' button adjustments */
+  #templates .text-center .btn-lg {
+    width: 80%;
+    max-width: 300px;
+    margin: 1.5rem auto 0 auto;
+    font-size: 1rem;
+    padding: 0.6rem 1.5rem;
+  }
+}
+
+/* Mobile (<768px) */
+@media (max-width: 767px) {
+  #templates .template-card {
+    min-height: 380px;
+  }
+
+  #templates .template-overlay h5 {
+    font-size: 1rem;
+  }
+
+  #templates .template-overlay p {
+    font-size: 0.85rem;
+  }
+
+  #templates .template-overlay .btn {
+    font-size: 0.9rem;
+    padding: 0.45rem 0.9rem;
+  }
+
+  #templates .text-center .btn-lg {
+    width: 90%;
+    font-size: 0.95rem;
+    padding: 0.5rem 1.2rem;
+  }
+}
+
+/* Tablet (below 992px) */
+@media (max-width: 991px) {
+    #about .row.align-items-center {
+        flex-direction: column !important; /* stack video and text */
+    }
+
+    #about .video-container {
+        max-width: 360px;  /* smaller video */
+        margin: 1.5rem auto; /* center with spacing */
+        aspect-ratio: 16 / 9; /* slightly adjusted for smaller screens */
+    }
+
+    #about .section-text {
+        text-align: center;
+        font-size: 1rem;
+        line-height: 1.5;
+        padding: 0 1rem; /* padding to avoid touching edges */
+    }
+}
+
+/* Mobile (below 768px) */
+@media (max-width: 767px) {
+    #about .video-container {
+        max-width: 280px;
+        margin: 1rem auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    #about .section-text {
+        font-size: 0.95rem;
+        line-height: 1.4;
+        padding: 0 1rem;
+    }
+}
+
+/* ================= FEATURES CARDS RESPONSIVENESS ================= */
+
+/* Tablet (768px–991px) */
+@media (max-width: 991px) {
+  /* Stack vertically */
+  .features-section .row {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem; /* spacing between cards */
+  }
+
+  /* Card adjustments */
+  .features-section .card {
+    max-width: 350px;      /* slightly smaller than desktop */
+    margin: 0 auto;         /* center horizontally */
+    padding: 1.3rem;        /* reduce padding */
+  }
+
+  /* Icon and text scaling */
+  .features-section .card .fa {
+    font-size: 2rem;
+  }
+  .features-section .card-title {
+    font-size: 1.2rem;
+  }
+  .features-section .card-text {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+}
+
+/* Mobile (<768px) */
+@media (max-width: 767px) {
+  /* Stack vertically full width */
+  .features-section .row {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.8rem; /* slightly bigger for clarity */
+  }
+
+  /* Card adjustments */
+  .features-section .card {
+    max-width: 100%;
+    margin: 0 auto 1.5rem auto;
+    padding: 1rem;           /* smaller padding for mobile */
+  }
+
+  /* Icon and text scaling */
+  .features-section .card .fa {
+    font-size: 1.8rem;
+  }
+  .features-section .card-title {
+    font-size: 1.1rem;
+  }
+  .features-section .card-text {
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+}
+
+/* ------------------ Glass Card Responsiveness ------------------ */
+
+/* Tablet (992px – 767px) */
+@media (max-width: 991px) {
+    .glass-card {
+        max-width: 600px;
+        padding: 3rem 2rem;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+
+    .about-glass-img img {
+        width: 110px;
+        height: 110px;
+        margin-top: -60px;
+        border-width: 3px;
+    }
+
+    .glass-card h2 {
+        font-size: 1.8rem;
+    }
+
+    .glass-card .section-text {
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+
+    .glass-card .d-flex {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .glass-card .btn {
+        width: 100%;
+        padding: 0.65rem 0;
+    }
+}
+
+/* Mobile (below 767px) */
+@media (max-width: 767px) {
+    .glass-card {
+        max-width: 90%;
+        padding: 2rem 1.5rem;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+    }
+
+    .about-glass-img img {
+        width: 90px;
+        height: 90px;
+        margin-top: -50px;
+        border-width: 2px;
+    }
+
+    .glass-card h2 {
+        font-size: 1.6rem;
+    }
+
+    .glass-card .section-text {
+        font-size: 0.9rem;
+        line-height: 1.4;
+    }
+
+    .glass-card .d-flex {
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+
+    .glass-card .btn {
+        width: 100%;
+        font-size: 0.9rem;
+        padding: 0.6rem 0;
+    }
+}
+
+/* --------- CTA Section --------- */
+.cta-section {
+    padding: 5rem 1rem;
+}
+
+.cta-section .cta-heading {
+    font-size: 2.5rem;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+.cta-section .cta-text {
+    font-size: 1.15rem;
+    color: #eaeaea;
+    margin-bottom: 2rem;
+}
+
+.cta-section .cta-btn {
+    font-size: 1.2rem;
+    padding: 0.75rem 2rem;
+}
+
+/* ---------- Tablet (768px–991px) ---------- */
+@media (max-width: 991px) {
+    .cta-section {
+        padding: 4rem 1rem;
+    }
+    .cta-section .cta-heading {
+        font-size: 2.2rem;
+    }
+    .cta-section .cta-text {
+        font-size: 1.05rem;
+    }
+    .cta-section .cta-btn {
+        font-size: 1.1rem;
+        padding: 0.65rem 1.8rem;
+    }
+}
+
+/* ---------- Mobile (below 768px) ---------- */
+@media (max-width: 767px) {
+    .cta-section {
+        padding: 3rem 1rem;
+    }
+    .cta-section .cta-heading {
+        font-size: 1.8rem;
+    }
+    .cta-section .cta-text {
+        font-size: 0.95rem;
+    }
+    .cta-section .cta-btn {
+        font-size: 1rem;
+        padding: 0.5rem 1.5rem;
+        display: block;
+        width: 80%;
+        margin: 0 auto;
+    }
+}
+
+
+/* Tablet (stack vertically) */
+@media (max-width: 991px) {
+    #templates-late .col-lg-4,
+    #templates-late .col-md-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+        margin: 0 auto 2rem;
+    }
+
+    #templates-late .template-card,
+    #templates-late .template-image-wrapper {
+        height: auto;  /* overrides desktop heights */
+    }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    #templates-late .template-card,
+    #templates-late .template-image-wrapper {
+        height: auto;
+    }
+}
+
+/* ================= Contact Section Responsiveness ================= */
+#contactForm .card {
+    max-width: 700px;      /* limit width on desktop */
+    margin: 0 auto;
+    padding: 2rem;
+    border-radius: 16px;
+}
+
+/* Input, textarea full width */
+#contactForm .form-control {
+    width: 100%;
+}
+
+/* Submit button adjustments */
+#contactForm #submitButton {
+    width: auto;           /* desktop default */
+}
+
+/* Hint text styling */
+#contactForm #formHint {
+    font-size: 0.85rem;
+}
+
+/* ----- Tablet (768px – 991px) ----- */
+@media (max-width: 991px) {
+    #contactForm .card {
+        padding: 1.5rem;     /* slightly smaller */
+    }
+
+    #contactForm #submitButton {
+        width: 100%;         /* full width button */
+    }
+
+    #contactForm #formHint {
+        font-size: 0.8rem;
+    }
+}
+
+/* ----- Mobile (<768px) ----- */
+@media (max-width: 767px) {
+    #contactForm .card {
+        padding: 1rem;       /* smaller padding for small screens */
+    }
+
+    #contactForm #submitButton {
+        width: 100%;         /* button full width */
+        font-size: 0.95rem;  /* slightly smaller text */
+        padding: 0.5rem 0;   /* vertical padding */
+    }
+
+    #contactForm .form-floating input,
+    #contactForm .form-floating textarea {
+        font-size: 0.9rem;   /* slightly smaller text */
+    }
+
+    #contactForm #formHint {
+        font-size: 0.75rem;
+        text-align: center;
+    }
+}

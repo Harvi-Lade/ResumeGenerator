@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Resume Generator{% endblock %}</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='fontawesome/css/all.min.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+
+</head>
+<body>
+
+  <!--  Navbar starts here-->
+  <nav class="navbar navbar-dark navbar-expand-lg mt-2 mb-2 p-3 fs-5">
+      <div class="container-fluid">
+          <a class="navbar-brand fw-bold" href="{{ url_for('home') }}" style="color:#e5db2f">
+        Resume Generator
+      </a>
+
+          <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+          <div class="collapse navbar-collapse justify-content-center text-center" id="navbarSupportedContent">
+              <ul class="navbar-nav mb-2 mb-lg-0 nav-links">
+                  <li class="nav-item">
+                      <a class="nav-link {% if request.endpoint == 'home' %}active{% endif %}"
+                         href="{{ url_for('home') }}">Home</a>
+                  </li>
+                  <li class="nav-item">
+                      {% if request.endpoint == 'home' %}
+                        <a class="nav-link" href="#about">About</a>
+                      {% else %}
+                        <a class="nav-link" href="{{ url_for('home') }}#about">About</a>
+                      {% endif %}
+                  </li>
+                  <li class="nav-item">
+                      {% if request.endpoint == 'home' %}
+                        <a class="nav-link" href="#templates">Templates</a>
+                      {% else %}
+                        <a class="nav-link {% if request.endpoint == 'choose_template' %}active{% endif %}"
+                            href="{{ url_for('choose_template') }}">Templates</a>
+                      {% endif %}
+                  </li>
+                  <li class="nav-item">
+                      <a class="nav-link {% if request.endpoint == 'contact' %}active{% endif %}"
+                         href="{{ url_for('contact') }}" target="_blank">Contact</a>
+                  </li>
+              </ul>
+          </div>
+          <div class="d-none d-lg-block">
+        <a href="{{ url_for('choose_template') }}" class="btn btn-gold btn-sm px-3">Get Started</a>
+      </div>
+    </div>
+  </nav>
+  <!--Navbar ends here-->
+
+
+  <!-- Main content block starts here -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <!-- Main content block ends here -->
+
+
+  <!--  Footer Starts here-->
+  <footer id="site-footer" class="pt-4" style="background:#000;color:#fff;">
+      <div class="container py-5">
+          <div class="row">
+
+              <div class="col-md-3 mb-4">
+                  <h6 class="fw-bold h5 text-uppercase mb-3">Resume Generator</h6>
+                  <p class="small text-light mb-2">Craft professional resumes instantly with ease and precision.</p>
+                  <p class="small text-secondary">
+                      A simple and efficient tool designed to help you build stunning resumes in minutes whether you're a student, a job seeker, or a professional.
+                </p>
+              </div>
+
+              <div class="col-md-3 mb-4">
+                  <h6 class="fw-bold text-uppercase mb-3">Menu</h6>
+                  <ul class="list-unstyled small">
+                      {% if request.endpoint == 'home' %}
+                          <li>
+                              <a href="#about" class="text-decoration-none text-light d-block mb-2">About</a>
+                          </li>
+                          <li>
+                              <a href="#templates" class="text-decoration-none text-light d-block mb-2">Templates</a>
+                          </li>
+                      {% else %}
+                          <li>
+                              <a href="{{ url_for('home') }}#about" class="text-decoration-none text-light d-block mb-2">About</a>
+                          </li>
+                          <li>
+                              <a href="{{ url_for('home') }}#templates" class="text-decoration-none text-light d-block mb-2">Templates</a>
+                          </li>
+                      {% endif %}
+                      <li><a href="{{ url_for('contact') }}" class="text-decoration-none text-light d-block mb-2">Contact</a></li>
+                      <li><a href="#" class="text-decoration-none text-light d-block ">Help</a></li>
+                  </ul>
+              </div>
+
+              <div class="col-md-3 mb-4">
+                  <h6 class="fw-bold text-uppercase mb-3">Connect</h6>
+                  <ul class="list-unstyled small">
+
+                      <li>
+                          <a href="https://github.com/Harvi-Lade" target="_blank" class="btn btn-sm btn-outline-light mb-2">
+                          <i class="fab fa-github fs-6 me-1"></i>GitHub</a>
+                      </li>
+                      <li>
+                          <a href="https://www.linkedin.com/in/harvilade2102" class="btn btn-sm btn-outline-light mb-2">
+                          <i class="fab fa-linkedin fs-6 me-1"></i>LinkedIn</a>
+                      </li>
+                      <li>
+                          <a href="{{ url_for('contact') }}" class="btn btn-sm btn-outline-light mb-2">
+                          <i class="fas fa-envelope fs-6 me-1"></i>Contact</a>
+                      </li>
+                      <li>
+                          <a href="{{ url_for('contact') }}" class="btn btn-sm btn-outline-light">✉️ Hire / Collaborate</a>
+                      </li>
+
+                  </ul>
+              </div>
+
+              <div class="col-md-3 mb-4">
+                  <h6 class="fw-bold text-uppercase mb-3">Resources & Support</h6>
+                  <ul class="list-unstyled small text-light">
+                      <li class="mb-2">
+                          <a href="https://www.freepik.com" target="_blank" rel="noopener noreferrer"
+                             class="text-decoration-underline link-light text-secondary">Illustration by Freepik
+                          </a>
+                      </li>
+                      <li class="mb-2">
+                          <a href="#" class="text-decoration-none text-secondary small">Terms of Use</a>
+                      </li>
+                      <li class="mb-2">
+                          <a href="#" class="text-decoration-none text-secondary small">Privacy Policy</a>
+                      </li>
+                      <li class="mb-2">
+                          <button id="back-to-top" class="btn btn-sm btn-link link-light p-0">↑ Back to top</button>
+                      </li>
+                  </ul>
+              </div>
+          </div>
+
+          <hr class="border-secondary-subtle mt-4 mb-3">
+
+          <div class="text-center">
+              <p class="small text-light mb-1">
+                  Copyright &copy; <span id="footer-year"></span> All Rights Reserved by
+                  <a href="#" class="text-decoration-none text-primary">ResumeGenerator</a>
+              </p>
+              <p class="fst-italic text-secondary">
+                  Built, Designed & Developed by Harvi Lade — turning ideas into reality ❤️</p>
+          </div>
+      </div>
+  </footer>
+  <!--  Footer ends here-->
+
+
+  <script>
+  // Auto-update footer year
+  document.addEventListener("DOMContentLoaded", function () {
+    const yearEl = document.getElementById("footer-year");
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    // Smooth back-to-top
+    const btn = document.getElementById("back-to-top");
+    if (btn) {
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+  });
+</script>
+
+  <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+
+  <script>
+    const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+    const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+  </script>
+
+  <script>
+    const myCarousel = document.querySelector('#templateCarousel');
+    const carousel = new bootstrap.Carousel(myCarousel, {
+      interval: false,
+      touch: true,
+      wrap: true
+    });
+  </script>
+
+  <script>
+  // Reveal section headings on scroll
+  const headings = document.querySelectorAll(".section-heading");
+
+  function revealOnScroll() {
+    const triggerBottom = window.innerHeight * 0.85;
+
+    headings.forEach((heading) => {
+      const headingTop = heading.getBoundingClientRect().top;
+
+      if (headingTop < triggerBottom) {
+        heading.classList.add("visible");
+      }
+    });
+  }
+
+  window.addEventListener("scroll", revealOnScroll);
+  window.addEventListener("load", revealOnScroll);
+  </script>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const vid = document.querySelector(".video-container video");
+    if (vid) {
+      vid.playbackRate = 0.7; // 0.5 = half speed, 0.7 = smooth
+    }
+  });
+  </script>
+
+</body>
+</html>

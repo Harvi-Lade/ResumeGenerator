@@ -1,0 +1,152 @@
+<!-- Chronological resume template2 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chronological Resume</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+  <style>
+    body {
+      background-color: #f5f7fa;
+      font-family: 'Segoe UI', sans-serif;
+      color: #212529;
+    }
+    .resume-container {
+      max-width: 960px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background-color: #fff;
+
+      {% if pdf_mode %}
+        border-radius: 0;
+        box-shadow: none;
+      {% else %}
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.05);
+      {% endif %}
+    }
+    .name-title {
+      font-size: 2rem;
+      font-weight: bold;
+    }
+    .section-title {
+      border-bottom: 2px solid #0d6efd;
+      margin-bottom: 1rem;
+      padding-bottom: 0.25rem;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: #0d6efd;
+    }
+    .job-title {
+      font-weight: 600;
+    }
+    .job-meta {
+      color: #6c757d;
+    }
+    .skills span {
+      background: #e9ecef;
+      padding: 0.3rem 0.6rem;
+      margin: 0.2rem;
+      border-radius: 5px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <!--  Resume container starts here-->
+  <div class="resume-container">
+
+    <!-- Header -->
+    <div class="text-center mb-4">
+      <div class="name-title">{{ data.name }}</div>
+      <div class="text-muted">{{ data.job_title }}</div>
+      <div>
+        📞 {{ data.phone }} | 📧 {{ data.email }} |
+        <a href="{{ data.linkedin }}" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+
+    <!-- Profile Summary -->
+    {% if data.summary %}
+      <div class="mb-4">
+        <div class="section-title">Professional Summary</div>
+        <p>{{ data.summary }}.</p>
+      </div>
+    {% endif %}
+
+    <!-- Work Experience (Chronological) -->
+    {% if data.experience %}
+      <div class="mb-4">
+        <div class="section-title">Work Experience</div>
+        {% for exp in data.experience %}
+          <div class="mb-3">
+            <div class="job-title">{{ exp.title }} – {{ exp.company }}</div>
+            <div class="job-meta">{{ exp.years }}</div>
+            <ul>
+              {% for bullet in exp.desc %}
+                <li>{{ bullet }}</li>
+              {% endfor %}
+            </ul>
+        </div>
+      {% endfor %}
+      </div>
+    {% endif %}
+
+    <!-- Education -->
+    {% if data.education %}
+      <div class="mb-4">
+        <div class="section-title">Education</div>
+          {% for edu in data.education %}
+            <div>
+              <div class="job-title">{{ edu.degree }}</div>
+              <div class="job-meta">{{ edu.institution }} | {{ edu.years }}</div>
+            </div>
+          {% endfor %}
+      </div>
+    {% endif %}
+
+    <!-- Skills -->
+    {% if data.skills %}
+      <div class="mb-4">
+        <div class="section-title">Skills</div>
+        <div class="skills">
+        {% for skill in data.skills %}
+          <span>{{ skill }}</span>
+        {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Certifications -->
+    {% if data.certifications %}
+      <div class="mb-4">
+        <div class="section-title">Certifications</div>
+        <ul>
+          {% for cert in data.certifications %}
+            <li>{{ cert.cert_name }}</li>
+          {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+  </div>
+  <!--  Resume container ends here-->
+
+  <!-- Download Button {Browser only) -->
+  {% if not pdf_mode %}
+  <div class="text-center mt-4">
+    <form action="/download" method="POST" style="display: inline;">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="payload" value='{{ data | tojson }}'>
+      <input type="hidden" name="template" value='{{ template }}'>
+      <button type="submit" class="btn btn-outline-primary me-2">Download PDF</button>
+    </form>
+  </div>
+  {% endif %}
+
+  <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+</body>
+</html>

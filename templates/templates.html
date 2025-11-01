@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+    {% block title %}Resume Generator - Templates{% endblock %}
+
+    {% block content %}
+
+    <!-- First Three templates section starts here-->
+    <section id="templates" class="py-5 mt-5">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5 section-heading">Templates That Fit Your Story</h2>
+            <div class="row g-4 justify-content-center">
+
+                <!-- Template 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="template-card">
+                        <div class="template-image-wrapper">
+                            <img src="{{ url_for('static', filename='images/atsfriendly.png') }}" alt="ATS Friendly Resume" class="template-image">
+                            <div class="template-overlay">
+                                <div class="card-body text-center">
+                                    <h5 class="fw-bold text-white">ATS Friendly Resume</h5>
+                                    <p class="small text-light">Simple, structured layout optimized to pass Applicant Tracking Systems.</p>
+                                    <div class="d-flex justify-content-center gap-2">
+                                        <a href="{{ url_for('static', filename='images/atsfriendly.png') }}" class="btn btn-outline-gold" target="_blank">Preview</a>
+                                        <a href="{{ url_for('form') }}?template=template1" class="btn btn-gold" target="_blank">Use Template</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Template 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="template-card">
+                        <div class="template-image-wrapper">
+                            <img src="{{ url_for('static', filename='images/template3.png') }}" alt="Hybrid Resume" class="template-image">
+                            <div class="template-overlay">
+                                <div class="card-body text-center">
+                                    <h5 class="fw-bold text-white">Hybrid Resume</h5>
+                                    <p class="small text-light">Blends key skills and work experience in a clean, modern layout.</p>
+                                    <div class="d-flex justify-content-center gap-2">
+                                        <a href="{{ url_for('static', filename='images/template3.png') }}" class="btn btn-outline-gold" target="_blank">Preview</a>
+                                        <a href="/form?template=template2" class="btn btn-gold" target="_blank">Use Template</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Template 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="template-card">
+                        <div class="template-image-wrapper">
+                            <img src="{{ url_for('static', filename='images/template2.png') }}" alt="Chronological Resume" class="template-image">
+                            <div class="template-overlay">
+                                <div class="card-body text-center">
+                                    <h5 class="fw-bold text-white">Chronological Resume</h5>
+                                    <p class="small text-light">Ideals for professionals with consistent work history.</p>
+                                    <div class="d-flex justify-content-center gap-2">
+                                        <a href="{{ url_for('static', filename='images/template2.png') }}" class="btn btn-outline-gold" target="_blank">Preview</a>
+                                        <a href="/form?template=template3" class="btn btn-gold" target="_blank">Use Template</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- First Three Templates section ends here-->
+
+    <!--  Last Three Templates section starts here (New Row for Different Sized Images) -->
+    <section id="templates-late" class="py-3">
+        <div class="container">
+            <div class="row g-4 justify-content-center">
+
+                <!-- Template 4 = Modern Professional Resume (728 x 750) -->
+                <div id="template-4" class="col-lg-4 col-md-6">
+                    <div class="template-card">
+                        <div class="template-image-wrapper">
+                            <img src="{{ url_for('static', filename='images/template1.png') }}" alt="Modern Professional Resume T1" class="template-image">
+                            <div class="template-overlay">
+                                <div class="card-body text-center">
+                                    <h5 class="fw-bold text-white">Modern Professional Resume</h5>
+                                    <p class="small text-light">Clean and structured layout suited for all professionals levels.</p>
+                                    <div class="d-flex justify-content-center gap-2">
+                                        <a href="{{ url_for('static', filename='images/template1.png') }}" class="btn btn-outline-gold" target="_blank">Preview</a>
+                                        <a href="/form?template=template6" class="btn btn-gold" target="_blank">Use Template</a>
+                                        <!-- Todo: Either template4 or template6-->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Template 5 = Targeted Resume (610 x 750) -->
+                <div id="template-5" class="col-lg-4 col-md-6">
+                    <div class="template-card">
+                        <div class="template-image-wrapper">
+                            <img src="{{ url_for('static', filename='images/targeted.png') }}" alt="Targeted Resume" class="template-image">
+                            <div class="template-overlay">
+                                <div class="card-body text-center">
+                                <h5 class="fw-bold text-white">Targeted Resume</h5>
+                                <p class="small text-light">Customized for a specific job role with focused skills and experience.</p>
+                                <div class="d-flex justify-content-center gap-2">
+                                    <a href="{{ url_for('static', filename='images/targeted.png') }}" class="btn btn-outline-gold" target="_blank">Preview</a>
+                                    <a href="/form?template=template5" class="btn btn-gold" target="_blank">Use Template</a>
+                                </div>
+                              </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Template 6 = Creative Image (941 x 781) -->
+                <div id="template-6" class="col-lg-4 col-md-6">
+                    <div class="template-card">
+                        <div class="template-image-wrapper">
+                            <img src="{{ url_for('static', filename='images/creative.png') }}" alt="Template 1" class="template-image">
+                            <div class="template-overlay">
+                                <div class="card-body text-center">
+                                    <h5 class="fw-bold text-white">Creative Resume</h5>
+                                    <p class="small text-light">A modern, visually distinct layout that stands out from the crowd.</p>
+                                    <div class="d-flex justify-content-center gap-2">
+                                        <a href="{{ url_for('static', filename='images/creative.png') }}" class="btn btn-outline-gold" target="_blank">Preview</a>
+                                        <a href="/form?template=template4" class="btn btn-gold" target="_blank">Use Template</a>
+                                        <!--  either template6 or template4-->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!--  Last Three Templates section ends here -->
+
+{% endblock %}
